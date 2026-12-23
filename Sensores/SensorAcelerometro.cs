@@ -5,7 +5,6 @@ using UnityEngine.InputSystem;
 /// Detecta cuándo se agita el móvil con el acelerómetro del Input System
 /// El sensor está deshabilitado por defecto, así que se habilita con InputSystem.EnableDevice. 
 /// Se compara la aceleración de cada frame con una media suavizada: un cambio brusco por encima del umbral es una sacudida.
-/// En ordenador o en el editor se simula con la barra espaciadora, la tecla Q o el botón X del mando.
 /// </summary>
 public class SensorAcelerometro : MonoBehaviour
 {
@@ -29,7 +28,7 @@ public class SensorAcelerometro : MonoBehaviour
         espera -= Time.deltaTime;
         if (espera > 0f) return;
 
-        if (HaySacudida() || Simulando())
+        if (HaySacudida())
         {
             espera = tiempoEntreSacudidas;
             EventosJuego.LanzarAgitar();
@@ -44,14 +43,6 @@ public class SensorAcelerometro : MonoBehaviour
         float cambio = (aceleracion - mediaAceleracion).magnitude;
         mediaAceleracion = Vector3.Lerp(mediaAceleracion, aceleracion, 5f * Time.deltaTime);
         return cambio > umbralSacudida;
-    }
-
-    bool Simulando()
-    {
-        bool teclado = Keyboard.current != null
-            && (Keyboard.current.spaceKey.wasPressedThisFrame || Keyboard.current.qKey.wasPressedThisFrame);
-        bool mando = Gamepad.current != null && Gamepad.current.buttonWest.wasPressedThisFrame;
-        return teclado || mando;
     }
 
     void OnDisable()

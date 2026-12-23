@@ -68,15 +68,13 @@ public class SensorMicrofono : MonoBehaviour
                 break;
         }
 
-        bool simulando = Simulando();
         float pico = estado == EstadoMicro.Grabando ? LeerPico() : 0f;
-        if (simulando) pico = 1f;
         Nivel = Mathf.Lerp(Nivel, pico, suavizado * Time.deltaTime);
 
         // El ruido de fondo baja rápido y sube despacio: así no "se come" la voz
         float velocidad = Nivel < RuidoFondo ? 5f : adaptacionRuido;
         RuidoFondo = Mathf.Lerp(RuidoFondo, Nivel, velocidad * Time.deltaTime);
-        NivelVoz = simulando ? 1f : Mathf.Clamp01((Nivel - RuidoFondo) * 4f);
+        NivelVoz = Mathf.Clamp01((Nivel - RuidoFondo) * 4f);
     }
 
     void Arrancar()
@@ -127,16 +125,8 @@ public class SensorMicrofono : MonoBehaviour
         return Mathf.Max(ventana.Max(), -ventana.Min());
     }
 
-    bool Simulando()
-    {
-        bool teclado = Keyboard.current != null && Keyboard.current.spaceKey.isPressed;
-        bool mando = Gamepad.current != null && Gamepad.current.buttonSouth.isPressed;
-        return teclado || mando;
-    }
-
     void OnApplicationPause(bool pausa)
     {
-        // Al volver de segundo plano iOS puede cortar la grabación: se vuelve a arrancar
         if (pausa || estado == EstadoMicro.SinPermiso || estado == EstadoMicro.SinDispositivo) return;
         Microphone.End(dispositivo);
         Arrancar();
