@@ -1,0 +1,89 @@
+{
+  "intro": [
+    "¿Dónde... dónde estoy?",
+    "Paredes amarillas, moqueta húmeda, el zumbido de los fluorescentes...",
+    "No recuerdo nada. Ni siquiera quién soy.",
+    "Solo sé que soy un zorro. Y que tengo que salir de aquí.",
+    "Quizá los objetos que brillan me ayuden a recordar."
+  ],
+  "epifania": [
+    "Era la noche del concierto de Kanye West.",
+    "Yo había montado el escenario y probado el sonido.",
+    "Con las llaves del backstage me colé en el escenario... en mitad de su canción.",
+    "Kanye se giró, me señaló y gritó: ¡¡ESE ZORRO!!",
+    "Me persiguió por los pasillos y atravesé una pared que no debería existir...",
+    "...y caí aquí, en los Backrooms.",
+    "Espera. ¿Qué es ese ruido?"
+  ],
+  "atrapado": [
+    "¡Kanye me ha pillado!",
+    "Me he soltado por los pelos... ¡corre hacia la luz verde!"
+  ],
+  "victoria": [
+    "¡La luz verde! Es la salida.",
+    "Kanye se ha rendido. Por fin soy libre.",
+    "Soy un zorro carpintero, técnico de sonido... y superviviente de los Backrooms."
+  ],
+  "niveles": [
+    {
+      "nombre": "El carpintero",
+      "recuerdo": [
+        "Una silla... la madera, el barniz... ¡conozco este olor!",
+        "¡Yo era carpintero! Hacía sillas a mano en mi taller.",
+        "Pero estas sillas están... ¿vivas? ¡Se escapan!",
+        "Un buen carpintero no deja escapar sus sillas. ¡Atrápalas mirándolas fijamente!"
+      ],
+      "mision": "Atrapa las sillas fugitivas: {0}/{1}",
+      "objetivos": 5,
+      "alCompletar": [
+        "¡Todas en su sitio! Las sillas siempre se me dieron bien.",
+        "Pero... ¿qué hace un carpintero en un sitio así?"
+      ]
+    },
+    {
+      "nombre": "El técnico de sonido",
+      "recuerdo": [
+        "Un interruptor de una mesa de mezclas...",
+        "¡Por las noches trabajaba de técnico de sonido en conciertos!",
+        "Estos altavoces están muertos. Toca hacer una prueba de sonido.",
+        "Mira un altavoz y habla fuerte al micrófono: ¡probando, probando!"
+      ],
+      "mision": "Enciende los altavoces con tu voz: {0}/{1}",
+      "objetivos": 3,
+      "alCompletar": [
+        "¡Sonido perfecto! El público ya puede entrar...",
+        "¿Público? ¿Qué público?"
+      ]
+    },
+    {
+      "nombre": "Las llaves del backstage",
+      "recuerdo": [
+        "Una llave con una etiqueta: BACKSTAGE.",
+        "Yo tenía las llaves de las salas del concierto...",
+        "Pero los pasillos están llenos de escombros.",
+        "¡Agita el móvil con fuerza (o pulsa Espacio en el ordenador) para apartarlos!"
+      ],
+      "mision": "Recoge las llaves del backstage: {0}/{1}",
+      "objetivos": 3,
+      "alCompletar": [
+        "Aquella noche usé estas llaves para colarme donde no debía.",
+        "Me estoy acercando a la verdad."
+      ]
+    },
+    {
+      "nombre": "El espejo",
+      "recuerdo": [
+        "¿Ese... soy yo?",
+        "Esa cara me suena. Me he hecho una foto para no olvidarla.",
+        "Por el suelo hay trozos de papel... parecen una entrada de concierto.",
+        "Junta los trozos de la entrada."
+      ],
+      "mision": "Junta los trozos de la entrada: {0}/{1}",
+      "objetivos": 3,
+      "alCompletar": [
+        "KANYE WEST LIVE... fila 1... backstage...",
+        "Ya lo recuerdo todo."
+      ]
+    }
+  ]
+}
