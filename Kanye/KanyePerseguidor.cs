@@ -94,7 +94,6 @@ public class KanyePerseguidor : MonoBehaviour
         if (Estado == EstadoKanye.Oculto) return;
 
         MirarAlJugador();
-        Balancear();
 
         temporizador -= Time.deltaTime;
 
@@ -167,15 +166,6 @@ public class KanyePerseguidor : MonoBehaviour
         Vector3 hacia = Vector3.ProjectOnPlane(jugador.position - transform.position, Vector3.up);
         if (hacia.sqrMagnitude < 0.01f) return;
         transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(hacia), 6f * Time.deltaTime);
-    }
-
-    void Balancear()
-    {
-        // Kanye no tiene animaciones: un balanceo procedural le da vida al correr
-        if (modelo == null) return;
-        float ritmo = agente.enabled ? agente.velocity.magnitude : 0f;
-        modelo.localPosition = Vector3.up * Mathf.Abs(Mathf.Sin(Time.time * 9f)) * 0.08f * Mathf.Min(1f, ritmo);
-        modelo.localRotation = Quaternion.Euler(8f * Mathf.Min(1f, ritmo), 0f, Mathf.Sin(Time.time * 9f) * 5f * Mathf.Min(1f, ritmo));
     }
 
     void Decir(string frase)
