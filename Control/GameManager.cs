@@ -1,4 +1,6 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 [System.Serializable]
 public class DatosNivelJSON
@@ -59,6 +61,9 @@ public class GameManager : MonoBehaviour
     [TextArea] public string[] epifania;
     [TextArea] public string[] victoria;
     [TextArea] public string[] atrapado;
+
+    public string escenaVictoria = "Menu";   
+    public float esperaAntesDeSalir = 5f;
 
     [Header("Música")]
     public AudioClip musicaIntro;
@@ -124,6 +129,7 @@ public class GameManager : MonoBehaviour
         EventosJuego.OnObjetoConseguido += AlConseguirObjeto;
         EventosJuego.OnAtrapado += AlSerAtrapado;
         EventosJuego.OnVictoria += AlVencer;
+        EventosJuego.OnDialogoTerminado += AlTerminarDialogo;
     }
 
     void OnDisable()
@@ -132,6 +138,7 @@ public class GameManager : MonoBehaviour
         EventosJuego.OnObjetoConseguido -= AlConseguirObjeto;
         EventosJuego.OnAtrapado -= AlSerAtrapado;
         EventosJuego.OnVictoria -= AlVencer;
+        EventosJuego.OnDialogoTerminado -= AlTerminarDialogo;
     }
 
     // Inicio del juego en el estado de introducción
@@ -195,9 +202,14 @@ public class GameManager : MonoBehaviour
         ControlMusica.Cambiar(musicaVictoria);
         EventosJuego.LanzarDialogo(victoria);
         EventosJuego.LanzarObjetivo("¡Has escapado de los Backrooms! Gracias por jugar");
-        jugador.Saludar();
     }
-
+    
+    void AlTerminarDialogo()
+    {
+        if (Estado != EstadoJuego.Victoria) return;
+        if (!string.IsNullOrEmpty(escenaVictoria))
+            SceneManager.LoadScene(escenaVictoria);
+    }
     // ---------- Flujo del juego ----------
 
     void ActualizarObjetivo()

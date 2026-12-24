@@ -15,6 +15,7 @@ public static class EventosJuego
     public delegate void NotificacionSonido(TipoSonido tipo);
 
     // Diálogos y textos de la interfaz
+    public static event Notificacion OnDialogoTerminado;
     public static event NotificacionLineas OnDialogo;
     public static event NotificacionTexto OnObjetivo;
 
@@ -36,6 +37,7 @@ public static class EventosJuego
     public static event NotificacionSonido OnSonido;
 
     public static void LanzarDialogo(params string[] lineas) { OnDialogo?.Invoke(lineas); }
+    public static void LanzarDialogoTerminado() { OnDialogoTerminado?.Invoke(); }
     public static void LanzarObjetivo(string texto) { OnObjetivo?.Invoke(texto); }
     public static void LanzarPistaEncontrada(int nivel) { OnPistaEncontrada?.Invoke(nivel); }
     public static void LanzarObjetoConseguido(int nivel) { OnObjetoConseguido?.Invoke(nivel); }

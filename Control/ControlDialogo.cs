@@ -73,7 +73,11 @@ public class ControlDialogo : MonoBehaviour
         if (tiempoRestante > 0f) return;
 
         mostrando = false;
-        if (bloques.Count == 0 && indiceLinea >= bloqueActual.Length) textoDialogo.text = "";
+        if (bloques.Count == 0 && indiceLinea >= bloqueActual.Length)
+        {
+            textoDialogo.text = "";
+            EventosJuego.LanzarDialogoTerminado();
+        }
     }
 
     void MostrarSiguiente(string linea)
